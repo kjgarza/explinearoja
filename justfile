@@ -29,3 +29,11 @@ push:
 # Package development
 dev-ui:
     cd packages/ui && bun run dev
+
+# Remove build output. Rebuilt by the next build or dev run.
+clean:
+    rm -rf apps/*/.next apps/*/out packages/*/dist
+
+# Also remove installed dependencies (frees the most space). Reinstall: just install
+clean-all: clean
+    rm -rf node_modules apps/*/node_modules packages/*/node_modules
